@@ -1772,45 +1772,7 @@ td,
   color: var(--text-secondary);
 }
 
-/* ---------- Box 1: 今日训练 (Coach Shorthand & 1-Tap Chips) ---------- */
-.bf-quick-ex-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.bf-ex-chip {
-  appearance: none;
-  border: 1px solid var(--border-hairline, #f1d6e0);
-  background: var(--bg-surface, #ffffff);
-  color: var(--text-primary);
-  border-radius: 999px;
-  min-height: 38px;
-  padding: 0.35rem 0.75rem;
-  font-family: inherit;
-  font-size: var(--text-sm, 0.8125rem);
-  font-weight: 550;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  transition:
-    background-color 140ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
-    border-color 140ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
-    color 140ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
-    transform 120ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.bf-ex-chip:active {
-  transform: scale(0.96);
-}
-
-.bf-ex-chip.is-picked {
-  border-color: var(--accent, #c94b78);
-  background: var(--accent-soft, rgba(201, 75, 120, 0.13));
-  color: var(--accent, #c94b78);
-  font-weight: 650;
-}
-
+/* ---------- Box 1: 今日训练 ---------- */
 /* Single-Row / Responsive Fast Coach Entry Bar */
 .bf-coach-composer {
   display: flex;
@@ -1878,16 +1840,6 @@ td,
   flex-direction: column;
   gap: 0.5rem;
   min-width: 0;
-}
-
-.bf-empty-workout-hint {
-  margin: 0;
-  padding: 0.75rem 0.875rem;
-  border-radius: var(--radius-md, 10px);
-  background: var(--bg-surface, #ffffff);
-  color: var(--text-secondary);
-  font-size: var(--text-sm, 0.8125rem);
-  line-height: 1.55;
 }
 
 .bf-workout-item {
@@ -2288,7 +2240,6 @@ td,
     background: var(--bg-subtle, #faedf2);
   }
 
-  .bf-ex-chip:hover:not(.is-picked),
   .bf-capsule-btn:hover:not(.is-active):not(.is-soft-active):not(.is-good-active):not(.is-warn-active),
   .bf-habit-pill:hover:not(.is-done),
   .bf-icon-pill-btn:hover {
@@ -2368,7 +2319,6 @@ td,
     position: static;
   }
 
-  .bf-quick-ex-chips,
   .bf-coach-composer,
   .bf-item-actions,
   .bf-cal-nav,
@@ -2387,7 +2337,6 @@ td,
   .bf-cal-cell,
   .bf-cal-num,
   .bf-status-pill-btn,
-  .bf-ex-chip,
   .bf-item-check-circle,
   .bf-capsule-btn,
   .bf-habit-pill {
@@ -7115,13 +7064,13 @@ td,
      * Single-screen zero-jump architecture:
      *  - Top / Left: Apple iOS Monthly Calendar (Sakura Rose selected circle + workout/rest/log dots)
      *  - Below / Right: Zoomed Selected-Day Card with 3 Fast-Entry Boxes:
-     *      1. 今日训练 (Coach shorthand "动作 5kg × 10次 × 3组" + 1-tap movement chips + inline edit)
+     *      1. 今日训练 (Coach shorthand "动作 5kg × 10次 × 3组" + inline edit)
      *      2. 休息睡眠 & 身体状态 (2-second 1-tap sleep duration, feeling & body status capsules)
      *      3. 晨起体重 & 今日小打卡 (-0.1/+0.1 stepper, 7-day average, period care & 4 daily habits)
      *  - Bottom: 本周小结与贴心建议 (Plain-Chinese 3-block coaching feedback: 哪里需要抓紧 / 哪里需要调整 / 下周整体建议)
      */
 
-    const { getDayRecord, getTodayStr, addDays, setSelectedDate, setCalendarMonth, getMonthCalendarGrid, parseCoachShorthand, formatCoachItemSpec, addQuickWorkoutItem, addShorthandWorkoutLine, updateQuickWorkoutItem, toggleQuickWorkoutItemDone, removeQuickWorkoutItem, copyLastWorkoutToDate, getQuickExerciseChips, updateDayWorkoutNote, toggleDayCheckStatus, updateQuickSleepAndStatus, updateQuickWeightAndHabits, submitDayRecord } = __modules["./store.mjs"];
+    const { getDayRecord, getTodayStr, addDays, setSelectedDate, setCalendarMonth, getMonthCalendarGrid, parseCoachShorthand, formatCoachItemSpec, addQuickWorkoutItem, addShorthandWorkoutLine, updateQuickWorkoutItem, toggleQuickWorkoutItemDone, removeQuickWorkoutItem, copyLastWorkoutToDate, updateDayWorkoutNote, toggleDayCheckStatus, updateQuickSleepAndStatus, updateQuickWeightAndHabits, submitDayRecord } = __modules["./store.mjs"];
 
     const { computeWeightTrend } = __modules["./analytics.mjs"];
 
@@ -7133,21 +7082,6 @@ td,
     ];
 
     const CN_WEEKDAY_FULL = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-
-    const DEFAULT_MOVEMENT_CHIPS = [
-      '保加利亚分腿蹲',
-      '杠铃臀推',
-      '罗马尼亚硬拉',
-      '高脚杯深蹲',
-      '坐姿髋外展',
-      '高位下拉',
-      '坐姿划船',
-      '哑铃侧平举',
-      '绳索面拉',
-      '平板支撑',
-      '死虫式',
-      '坡度快走'
-    ];
 
     const MOVEMENT_PRESET_DEFAULTS = {
       保加利亚分腿蹲: { weightKg: '5', reps: '10', setsCount: '3' },
@@ -7500,7 +7434,7 @@ td,
         const rawS = String(setsEl ? setsEl.value : ctx.workoutDraft.setsCount || '').trim();
 
         if (!rawName) {
-          ctx.appApi?.showToast?.('请先点选上方常用动作，或输入动作名（如：保加利亚分腿蹲 5*10*3）', 'warn');
+          ctx.appApi?.showToast?.('请先输入动作名称后再添加', 'warn');
           if (nameEl) nameEl.focus();
           return;
         }
@@ -7653,44 +7587,6 @@ td,
             toggleDayCheckStatus(selectedDate, isRest ? 'clear' : 'rest');
             if (!isRest) {
               ctx.appApi?.showToast?.('已标记今日好好休息，身体恢复也是塑形的一部分');
-            }
-            break;
-          }
-
-          case 'pick-ex-chip': {
-            const chipName = String(btn.dataset.name || '').trim();
-            if (!chipName) break;
-            const preset = MOVEMENT_PRESET_DEFAULTS[chipName];
-            if (preset && preset.shorthand) {
-              ctx.workoutDraft = {
-                name: preset.shorthand,
-                weightKg: '',
-                reps: '',
-                setsCount: ''
-              };
-            } else if (preset) {
-              ctx.workoutDraft = {
-                name: chipName,
-                weightKg: preset.weightKg,
-                reps: preset.reps,
-                setsCount: preset.setsCount
-              };
-            } else {
-              ctx.workoutDraft = {
-                name: chipName,
-                weightKg: ctx.workoutDraft.weightKg || '5',
-                reps: ctx.workoutDraft.reps || '10',
-                setsCount: ctx.workoutDraft.setsCount || '3'
-              };
-            }
-            renderDailyUI(containerEl, ctx.state, ctx.appApi);
-            const weightEl = containerEl.querySelector('#bf-ex-weight');
-            const nameEl = containerEl.querySelector('#bf-ex-name');
-            if (preset && preset.shorthand && nameEl) {
-              nameEl.focus({ preventScroll: true });
-            } else if (weightEl) {
-              weightEl.focus({ preventScroll: true });
-              if (typeof weightEl.select === 'function') weightEl.select();
             }
             break;
           }
@@ -8121,43 +8017,11 @@ td,
         !isRestDay && (day.workout?.completed || (workoutItems.length > 0 && workoutItems.some((i) => i.done)))
       );
 
-      // Box 1: Quick Movement Chips & Items
-      const rawChips =
-        typeof getQuickExerciseChips === 'function' ? getQuickExerciseChips(state) : DEFAULT_MOVEMENT_CHIPS;
-      const chipNames = [];
-      const seenChipNames = new Set();
-      for (const item of Array.isArray(rawChips) && rawChips.length > 0 ? rawChips : DEFAULT_MOVEMENT_CHIPS) {
-        const label = typeof item === 'string' ? item.trim() : String(item?.name || '').trim();
-        if (label && !seenChipNames.has(label)) {
-          seenChipNames.add(label);
-          chipNames.push(label);
-        }
-      }
-
-      const quickChipsHtml = chipNames
-        .slice(0, 16)
-        .map((name) => {
-          const picked = ctx.workoutDraft.name === name || ctx.workoutDraft.name.startsWith(`${name} `);
-          return `
-            <button
-              type="button"
-              class="bf-ex-chip${picked ? ' is-picked' : ''}"
-              data-action="pick-ex-chip"
-              data-name="${escapeHtml(name)}"
-              data-focus-key="chip-${escapeHtml(name)}"
-            >${escapeHtml(name)}</button>
-          `;
-        })
-        .join('');
-
-      const workoutListHtml =
+      // Box 1: Recorded Workout Items
+      const workoutListSectionHtml =
         workoutItems.length === 0
-          ? `<p class="bf-empty-workout-hint">${
-              isRestDay
-                ? '今天是轻柔休息日：好好放松拉伸、散步喝温水就是最好的恢复。若临时想加练，直接在上方点选动作即可。'
-                : '点选上方常用动作，或直接输入「保加利亚分腿蹲 5*10*3」点添加，几秒就能记完今日训练。'
-            }</p>`
-          : workoutItems
+          ? ''
+          : `<div class="bf-workout-list">${workoutItems
               .map((item, idx) => {
                 const uid = item.uid || item.id || `item_${idx}`;
                 const done = Boolean(item.done);
@@ -8286,7 +8150,7 @@ td,
                   </div>
                 `;
               })
-              .join('');
+              .join('')}</div>`;
 
       const workoutNoteVal = day.workout?.note || '';
 
@@ -8533,10 +8397,6 @@ td,
                   >复用上次训练</button>
                 </div>
 
-                <div class="bf-quick-ex-chips" role="group" aria-label="常用塑形动作一键带入">
-                  ${quickChipsHtml}
-                </div>
-
                 <div class="bf-coach-composer">
                   <label class="sr-only" for="bf-ex-name">动作名称</label>
                   <input
@@ -8600,11 +8460,7 @@ td,
                     >+ 添加</button>
                   </div>
                 </div>
-
-                <div class="bf-workout-list">
-                  ${workoutListHtml}
-                </div>
-
+                ${workoutListSectionHtml}
                 <div class="bf-sub-group">
                   <label class="bf-sub-label" for="bf-workout-note">训练 / 有氧备注</label>
                   <input

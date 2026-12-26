@@ -1,11 +1,11 @@
 // ==========================================================================
-// 悦己塑形工作台 · BloomFit Studio — Offline-First PWA Service Worker (v6)
+// 悦己塑形工作台 · BloomFit Studio — Offline-First PWA Service Worker (v7)
 // Clean Minimalist Calendar + Zero-Clutter 3-Box Logger + Bottom Submit
 // ==========================================================================
 
 'use strict';
 
-const CACHE_NAME = 'bloomfit-ios-pwa-v6';
+const CACHE_NAME = 'bloomfit-ios-pwa-v7';
 
 const PRECACHE_ASSETS = [
   './',
